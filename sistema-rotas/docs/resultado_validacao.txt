@@ -1,0 +1,58 @@
+==============================================================
+ VALIDAÇÃO EXPERIMENTAL (bairro Tabela, mapa OpenStreetMap, seeds fixas)
+==============================================================
+
+--- A) Algoritmos de caminho mínimo ---
+Bairro Tabela 15x15 (225 cruzamentos, 578 arestas), 300 pares origem-destino aleatórios:
+  Algoritmo    nós expandidos   tempo médio (ms)
+  Dijkstra                107              1.444
+  A*                       57              0.548
+  Divergências de custo Dijkstra x A*: 0 de 300. A* expande 53.2% dos nós do Dijkstra.
+Bairro Tabela 10x10, árvore completa (10 origens): Dijkstra 0.70 ms, Bellman-Ford 0.79 ms por origem; distâncias divergentes: 0.
+Com 20 vias de custo negativo: Dijkstra recusou 30 de 30 origens (custo negativo); Bellman-Ford resolveu todas e satisfez a condição de otimalidade em 30 de 30.
+
+--- B) VRP (vizinho mais próximo com restrições) x Convencional (ordem de cadastro) ---
+Mesmo recorte do bairro, mesmos pontos e veículos; cada estratégia usa um ServicoDistancias novo.
+
+pequeno: mapa 5x5, 1 veículos, 5 pontos (média de 5 seeds)
+  Métrica                    Convencional            VRP   Variação
+  Custo total (m)                  2225.5         1755.2     -21.1%
+  Tempo total (min)                 103.9          286.6    +176.0%
+  Veículos usados                     1.0            1.0      +0.0%
+  Ocupação média (%)                 78.6           68.0     -13.4%
+  Janelas violadas                    0.8            0.0    -100.0%
+  Não atendidos                       0.0            0.6          —
+  Tempo de execução (ms)             12.3            0.1     -99.1%
+
+médio: mapa 10x10, 2 veículos, 15 pontos (média de 5 seeds)
+  Métrica                    Convencional            VRP   Variação
+  Custo total (m)                 14015.5         8016.0     -42.8%
+  Tempo total (min)                 361.5          600.8     +66.2%
+  Veículos usados                     2.0            2.0      +0.0%
+  Ocupação média (%)                 78.6           75.8      -3.6%
+  Janelas violadas                    1.6            0.0    -100.0%
+  Não atendidos                       0.0            0.6          —
+  Tempo de execução (ms)              0.1            1.6   +1112.8%
+
+grande: mapa 15x15, 3 veículos, 30 pontos (média de 5 seeds)
+  Métrica                    Convencional            VRP   Variação
+  Custo total (m)                 35383.7        19970.6     -43.6%
+  Tempo total (min)                 882.7          915.2      +3.7%
+  Veículos usados                     3.0            3.0      +0.0%
+  Ocupação média (%)                 79.1           77.4      -2.2%
+  Janelas violadas                    4.0            0.0    -100.0%
+  Não atendidos                       0.0            0.6          —
+  Tempo de execução (ms)              3.5            4.0     +14.5%
+
+Leitura: compare custo, tempo, ocupação e atendimento nos recortes reais do bairro Tabela.
+O VRP prioriza pontos viáveis considerando capacidade, janelas de atendimento e retorno ao depósito;
+por isso, pode deixar pontos sem atendimento quando não há veículo/horário viável.
+Dados da parte B salvos em /mnt/data/sistema-rotas/docs/validacao_resultados.csv
+
+--- C) Grafo dinâmico: invalidação seletiva x recalcular tudo a cada alteração de via ---
+Bairro Tabela (10x10), 30 eventos (congestionar, bloquear, liberar); cache inicial: 16 árvores.
+                                     Seletivo Recalcular tudo
+  Árvores recalculadas (total)            222            480
+  Tempo de recálculo (ms)               184.0          229.0
+  Redução de árvores recalculadas: 53.8% | de tempo: 19.7%
+  Rotas com o mesmo custo nas duas abordagens: 30 de 30 eventos.

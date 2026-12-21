@@ -1,0 +1,21 @@
+=== Tabela 5x5: 5 pontos, 1 veículo(s) ===
+1) Mesma rota ao rodar duas vezes? SIM (determinístico)
+2) VRP: custo 2498 m | atendidos 5 de 5 | janelas violadas 0 | custo por ponto atendido 500 m
+3) 1000 ordens ALEATÓRIAS: custo médio 2746 m | janelas violadas (média) 0.0 | não atendidos (média) 0.0
+   custo por ponto atendido: aleatório médio 549 m, melhor sorteio 478 m, VRP 500 m
+   O VRP foi melhor que 595 de 1000 sorteios (59.5%) no custo por ponto atendido.
+
+=== Tabela 10x10: 15 pontos, 2 veículo(s) ===
+1) Mesma rota ao rodar duas vezes? SIM (determinístico)
+2) VRP: custo 8030 m | atendidos 15 de 15 | janelas violadas 0 | custo por ponto atendido 535 m
+3) 1000 ordens ALEATÓRIAS: custo médio 11252 m | janelas violadas (média) 0.1 | não atendidos (média) 0.0
+   custo por ponto atendido: aleatório médio 750 m, melhor sorteio 571 m, VRP 535 m
+   O VRP foi melhor que 1000 de 1000 sorteios (100.0%) no custo por ponto atendido.
+
+=== Tabela 15x15: 30 pontos, 3 veículo(s) ===
+1) Mesma rota ao rodar duas vezes? SIM (determinístico)
+2) VRP: custo 22613 m | atendidos 29 de 30 | janelas violadas 0 | custo por ponto atendido 780 m
+3) 1000 ordens ALEATÓRIAS: custo médio 38187 m | janelas violadas (média) 3.5 | não atendidos (média) 0.0
+   custo por ponto atendido: aleatório médio 1273 m, melhor sorteio 1015 m, VRP 780 m
+   O VRP foi melhor que 1000 de 1000 sorteios (100.0%) no custo por ponto atendido.
+

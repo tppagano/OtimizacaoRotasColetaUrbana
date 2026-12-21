@@ -1,0 +1,31 @@
+cenario,seed,estrategia,custo_total_m,tempo_total_min,veiculos_usados,ocupacao_media,janelas_violadas,nao_atendidos,tempo_execucao_ms
+pequeno,1,Convencional (ordem de cadastro),1589.0,143.2,1,0.797,1,0,60.910
+pequeno,1,VRP - Vizinho mais próximo com restrições,1589.0,353.1,1,0.797,0,0,0.269
+pequeno,2,Convencional (ordem de cadastro),2070.3,258.1,1,0.778,0,0,0.502
+pequeno,2,VRP - Vizinho mais próximo com restrições,1535.6,199.3,1,0.500,0,1,0.065
+pequeno,3,Convencional (ordem de cadastro),1779.9,39.6,1,0.792,2,0,0.037
+pequeno,3,VRP - Vizinho mais próximo com restrições,751.6,437.3,1,0.542,0,2,0.067
+pequeno,4,Convencional (ordem de cadastro),3504.2,41.0,1,0.778,0,0,0.062
+pequeno,4,VRP - Vizinho mais próximo com restrições,3138.1,106.3,1,0.778,0,0,0.100
+pequeno,5,Convencional (ordem de cadastro),2184.2,37.4,1,0.786,1,0,0.037
+pequeno,5,VRP - Vizinho mais próximo com restrições,1761.6,337.1,1,0.786,0,0,0.079
+médio,1,Convencional (ordem de cadastro),11592.6,155.4,2,0.793,0,0,0.189
+médio,1,VRP - Vizinho mais próximo com restrições,7444.4,436.7,2,0.793,0,0,0.417
+médio,2,Convencional (ordem de cadastro),14647.2,522.0,2,0.790,0,0,0.081
+médio,2,VRP - Vizinho mais próximo com restrições,9068.6,325.3,2,0.790,0,0,7.152
+médio,3,Convencional (ordem de cadastro),15338.1,462.0,2,0.775,1,0,0.146
+médio,3,VRP - Vizinho mais próximo com restrições,8420.3,758.1,2,0.742,0,1,0.185
+médio,4,Convencional (ordem de cadastro),12905.2,445.7,2,0.782,2,0,0.092
+médio,4,VRP - Vizinho mais próximo com restrições,6448.0,719.0,2,0.737,0,1,0.250
+médio,5,Convencional (ordem de cadastro),15594.3,222.6,2,0.790,5,0,0.163
+médio,5,VRP - Vizinho mais próximo com restrições,8699.1,765.1,2,0.726,0,1,0.145
+grande,1,Convencional (ordem de cadastro),36965.7,1295.8,3,0.792,2,0,0.351
+grande,1,VRP - Vizinho mais próximo com restrições,22055.0,905.4,3,0.736,0,2,1.216
+grande,2,Convencional (ordem de cadastro),32439.8,544.1,3,0.788,4,0,11.296
+grande,2,VRP - Vizinho mais próximo com restrições,20756.0,868.0,3,0.788,0,0,0.568
+grande,3,Convencional (ordem de cadastro),34179.3,823.7,3,0.799,6,0,2.857
+grande,3,VRP - Vizinho mais próximo com restrições,19388.3,756.7,3,0.767,0,1,0.708
+grande,4,Convencional (ordem de cadastro),34762.3,928.8,3,0.786,5,0,2.737
+grande,4,VRP - Vizinho mais próximo com restrições,17997.6,1073.0,3,0.786,0,0,6.132
+grande,5,Convencional (ordem de cadastro),38571.2,820.9,3,0.793,3,0,0.234
+grande,5,VRP - Vizinho mais próximo com restrições,19656.3,973.1,3,0.793,0,0,11.388
